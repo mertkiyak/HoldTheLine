@@ -15,6 +15,7 @@ namespace Character
         private Vector3 direction;
         private Vector3 currentDirection;
         private Vector3 directionVelocity;
+        private bool isAttacking;
         
         private void Start()
         {
@@ -55,6 +56,8 @@ namespace Character
 
             bool isMoving = currentDirection.magnitude > 0.1f;
 
+            if (isAttacking) return;
+
             if (isMoving)
             {
                 RotatePlayer();
@@ -82,7 +85,12 @@ namespace Character
             );
         }
 
-        private void ChangeAnimationState(string newState)
+        public void SetAttacking(bool value)
+        {
+            isAttacking = value;
+        }
+
+        public void ChangeAnimationState(string newState)
         {
             if (currentState == newState) return;
             animator.CrossFade(newState, 0f);
